@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>手机贪吃蛇</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="game-panel">
+        <header class="game-header">
+          <div>
+            <p class="eyebrow">Mobile Snake</p>
+            <h1>贪吃蛇小游戏</h1>
+          </div>
+          <div class="scoreboard">
+            <span>分数</span>
+            <strong id="score">0</strong>
+          </div>
+        </header>
+
+        <section class="canvas-card">
+          <canvas
+            id="gameCanvas"
+            width="360"
+            height="360"
+            aria-label="贪吃蛇游戏画布"
+          ></canvas>
+          <div class="status-bar">
+            <span id="statusText">点击下方方向键开始</span>
+            <button id="restartButton" type="button">重新开始</button>
+          </div>
+        </section>
+
+        <section class="controls-card" aria-label="游戏控制区">
+          <button class="control-button up" data-direction="up" type="button">
+            上
+          </button>
+          <div class="middle-row">
+            <button
+              class="control-button left"
+              data-direction="left"
+              type="button"
+            >
+              左
+            </button>
+            <div class="center-badge">移动</div>
+            <button
+              class="control-button right"
+              data-direction="right"
+              type="button"
+            >
+              右
+            </button>
+          </div>
+          <button
+            class="control-button down"
+            data-direction="down"
+            type="button"
+          >
+            下
+          </button>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

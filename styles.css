@@ -1,0 +1,199 @@
+:root {
+  --bg-top: #10233d;
+  --bg-bottom: #0b1220;
+  --panel: rgba(7, 15, 28, 0.88);
+  --panel-border: rgba(121, 210, 255, 0.28);
+  --grid-bg: #15263f;
+  --grid-line: rgba(255, 255, 255, 0.05);
+  --accent: #ff6b6b;
+  --accent-strong: #ff9152;
+  --accent-soft: rgba(255, 107, 107, 0.18);
+  --text-main: #f4f7fb;
+  --text-dim: rgba(244, 247, 251, 0.72);
+  --snake-body: #6ef2c0;
+  --food: #ffd166;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at top, rgba(64, 145, 255, 0.35), transparent 38%),
+    linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px 14px 32px;
+}
+
+.game-panel {
+  width: min(100%, 460px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.game-header,
+.canvas-card,
+.controls-card {
+  border: 2px solid var(--panel-border);
+  border-radius: 26px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--text-dim);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 12px;
+}
+
+.game-header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.scoreboard {
+  min-width: 88px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: var(--accent-soft);
+  text-align: center;
+}
+
+.scoreboard span {
+  display: block;
+  font-size: 12px;
+  color: var(--text-dim);
+}
+
+.scoreboard strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 28px;
+}
+
+.canvas-card {
+  padding: 14px;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 22px;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px),
+    var(--grid-bg);
+  background-size: 9.09% 9.09%;
+}
+
+.status-bar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 4px 2px;
+}
+
+#statusText {
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+#restartButton {
+  border: none;
+  border-radius: 999px;
+  padding: 12px 18px;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), var(--accent-strong));
+  box-shadow: 0 10px 20px rgba(255, 107, 107, 0.24);
+}
+
+.controls-card {
+  padding: 22px 18px 24px;
+  display: grid;
+  gap: 12px;
+}
+
+.middle-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+}
+
+.control-button {
+  min-height: 56px;
+  border: 2px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.control-button:active {
+  transform: scale(0.97);
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.up,
+.down {
+  width: 40%;
+  justify-self: center;
+}
+
+.center-badge {
+  padding: 12px 14px;
+  border-radius: 18px;
+  color: var(--text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  text-align: center;
+}
+
+@media (max-width: 420px) {
+  .game-header h1 {
+    font-size: 24px;
+  }
+
+  .status-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  #restartButton {
+    width: 100%;
+  }
+
+  .control-button {
+    min-height: 52px;
+    font-size: 18px;
+  }
+}
